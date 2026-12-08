@@ -1,19 +1,19 @@
 package chapter4.section2;
 
 import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.Queue;
-import java.util.Stack;
 
 public class DepthFirstOrder {
   private boolean[] marked;
   private final Queue<Integer> pre;
   private final Queue<Integer> post;
-  private final Stack<Integer> reversePost;
+  private final Deque<Integer> reversePost;
 
   public DepthFirstOrder(Digraph G) {
     pre = new ArrayDeque<>();
     post = new ArrayDeque<>();
-    reversePost = new Stack<>();
+    reversePost = new ArrayDeque<>();
 
     marked = new boolean[G.V()];
     for (int v = 0; v < G.V(); ++v)
