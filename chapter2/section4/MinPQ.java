@@ -5,10 +5,16 @@ import java.util.NoSuchElementException;
 public class MinPQ<Key extends Comparable<Key>> {
   private Key[] pq;
   private int size = 0;
+  private static final int MIN_CAPACITY = 10;
 
   @SuppressWarnings("unchecked")
   public MinPQ(int maxN) {
-    pq = (Key[]) new Comparable[Math.max(1, maxN) + 1];
+    pq = (Key[]) new Comparable[Math.max(MIN_CAPACITY, maxN) + 1];
+  }
+
+  @SuppressWarnings("unchecked")
+  public MinPQ() {
+    this(MIN_CAPACITY);
   }
 
   public boolean isEmpty() {
@@ -41,8 +47,8 @@ public class MinPQ<Key extends Comparable<Key>> {
     pq[size + 1] = null;
     sink(1);
 
-    if (size > 0 && size == (pq.length - 1) / 4)
-      resize((pq.length - 1) / 2);
+    if (pq.length - 1 > MIN_CAPACITY && size <= (pq.length - 1) / 4)
+      resize(Math.max(MIN_CAPACITY, (pq.length - 1) / 2));
 
     return min;
   }
