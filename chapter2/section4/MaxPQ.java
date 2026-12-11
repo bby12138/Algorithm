@@ -2,30 +2,40 @@ package chapter2.section4;
 
 public class MaxPQ<Key extends Comparable<Key>> {
   private Key[] pq;
-  private int N = 0;
+  private int size = 0;
 
+  @SuppressWarnings("unchecked")
   public MaxPQ(int maxN) {
-    pq = (Key[]) new Object[maxN + 1];
+    pq = (Key[]) new Comparable[maxN + 1];
   }
 
   public boolean isEmpty() {
-    return N == 0;
+    return size == 0;
   }
 
   public int size() {
-    return N;
+    return size;
+  }
+
+  @SuppressWarnings("unchecked")
+  private void resize(int capacity) {
+    Key[] newPq = (Key[]) new Comparable[capacity + 1];
+    System.arraycopy(pq, 1, newPq, 1, size);
+    pq = newPq;
   }
 
   public void insert(Key v) {
-    pq[++N] = v;
-    swim(N);
+    if (size == pq.length - 1) resize(2 * (pq.length - 1));
+    pq[++size] = v;
+    swim(size);
   }
 
   public Key delMax() {
     Key max = pq[1];
-    exchange(1, N--);
-    pq[N + 1] = null;
+    exchange(1, size--);
+    pq[size + 1] = null;
     sink(1);
+    if (size > 0 && size == (pq.length - 1) / 4) resize((pq.length - 1) / 2);
     return max;
   }
 
@@ -47,9 +57,9 @@ public class MaxPQ<Key extends Comparable<Key>> {
   }
 
   private void sink(int k) {
-    while (2 * k <= N) {
+    while (2 * k <= size) {
       int j = 2 * k;
-      if (j < N && less(j, j + 1)) j++;
+      if (j < size && less(j, j + 1)) j++;
       if (!less(k, j)) break;
       exchange(k, j);
       k = j;
